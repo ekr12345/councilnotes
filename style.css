@@ -596,3 +596,23 @@ body:not(.home) .navpill { max-width: 720px; }
   header.site { padding-top: 20px; }
   .navpill .navlinks { gap: 16px; width: 100%; }
 }
+
+/* ===== phones: every tap target at least 44px tall, nothing cut off, no text under 12px ===== */
+@media (max-width: 560px) {
+  header.site { padding-top: 12px; }
+  .navpill { gap: 0; }
+  .navpill .brand { padding: 10px 0 2px; }
+  .navpill .navlinks { justify-content: space-between; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .navpill .navlinks::-webkit-scrollbar { display: none; }
+  .navpill .navlinks a { flex: none; font-size: clamp(.84rem, 4.1vw, .95rem); padding: 12px 0; }
+  .navpill .navlinks a.on { text-underline-offset: 5px; }
+  .ctrl .arrow { width: 44px; height: 44px; }
+  .dots { gap: 10px; }
+  .dot { position: relative; }
+  .dot::after { content: ""; position: absolute; inset: -18px -5px; }
+  .mtg .rbtn, .rbtn { display: inline-flex; align-items: center; min-height: 44px; padding-top: 0; padding-bottom: 0; }
+  .chips .chip, .try { min-height: 44px; }
+  .dmon, .dwk { font-size: 12px; }
+  .bk, .pcard .pstat { font-size: 12px; }
+  .bars .bn { white-space: normal; overflow: visible; line-height: 1.3; }
+}
