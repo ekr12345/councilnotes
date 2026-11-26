@@ -451,7 +451,8 @@ footer { border: 0; text-align: center; }
 @media (max-width: 560px) { .bt ul.cols { columns: 1; } }
 .splitlist { background: var(--card); border-radius: 16px; margin: 0 0 44px; padding: 16px 20px 6px 40px; }
 .splitlist li, .plainlist li { margin: 0 0 10px; line-height: 1.55; }
-.topics { display: grid; gap: 8px; margin: 0 0 8px; }
+.topics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 8px; }
+.topics > .topic { min-width: 0; }
 .topic { background: var(--card); border-radius: 16px; }
 .topic summary { display: flex; align-items: center; gap: 12px; padding: 15px 18px; cursor: pointer; list-style: none; border-radius: 16px; }
 .topic summary::-webkit-details-marker { display: none; }
@@ -551,7 +552,8 @@ footer { border: 0; text-align: center; }
 .srch .results > li { border-top: 0; padding: 0; }
 .srch .results a { font-weight: 400; }
 .srch .rtitle { font-weight: 600; }
-.srch #intro { margin-top: 8px; }
+.srch #intro { margin-top: 14px; }
+.srch #intro .tries { margin: 0; }
 li.hit { background: color-mix(in srgb, #cde664 45%, transparent); border-radius: 6px; box-shadow: 0 0 0 6px color-mix(in srgb, #cde664 45%, transparent); }
 
 /* official record links: small pills under the summary chips */

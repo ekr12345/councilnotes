@@ -216,7 +216,7 @@
     build(data);
     const q0 = new URL(location).searchParams.get('q');
     if (q0) input.value = q0;
-    input.disabled = false; input.placeholder = 'Search meetings, votes, projects, suppliers…'; input.focus();
+    input.disabled = false; input.placeholder = innerWidth < 560 ? 'Search everything…' : 'Search meetings, votes, projects, suppliers…'; input.focus();
     render();
   }).catch(() => { status.textContent = 'Search couldn’t load. Please refresh the page.'; });
 })();
