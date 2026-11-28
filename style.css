@@ -583,6 +583,27 @@ li.hit { background: color-mix(in srgb, #cde664 45%, transparent); border-radius
 .areas { gap: 8px; margin-top: 0; }
 .plist { gap: 8px; }
 
+/* header: logo mark only (the name is in the footer) */
+header.site nav.navpill { align-items: center; }
+header.site .navpill .brand { display: flex; align-items: center; align-self: center; padding: 0; margin: 0; border-radius: 50%; line-height: 0; }
+.navpill .brand .logo { display: block; color: var(--ink); transition: transform .2s; }
+.navpill .brand:hover .logo { transform: scale(1.08); }
+@media (max-width: 560px) {
+  header.site nav.navpill { flex-wrap: nowrap; gap: 16px; }
+  header.site .navpill .navlinks { width: auto; flex: 1; min-width: 0; gap: 6px; }
+  header.site .navpill .brand .logo { width: 24px; height: 24px; }
+}
+@media (max-width: 380px) {
+  header.site nav.navpill { gap: 12px; }
+  header.site .navpill .navlinks a { font-size: .84rem; }
+  header.site .navpill .navlinks a[aria-label="Search"] { padding-left: 4px; }
+  header.site .navpill .navlinks .sicon { width: 18px; height: 18px; }
+}
+@media (max-width: 340px) {
+  header.site { padding-left: 14px; padding-right: 14px; }
+  header.site nav.navpill { gap: 10px; }
+  header.site .navpill .navlinks a { font-size: .8rem; }
+}
 /* search link: word on desktop, icon on phones */
 .navpill .navlinks .sicon { display: none; }
 @media (max-width: 560px) {
