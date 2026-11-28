@@ -583,15 +583,9 @@ li.hit { background: color-mix(in srgb, #cde664 45%, transparent); border-radius
 .areas { gap: 8px; margin-top: 0; }
 .plist { gap: 8px; }
 
-/* site footer: same width as the header, well clear of the content and the bottom edge */
-footer.site { width: min(680px, 100% - 40px); max-width: none; margin: 112px auto 0; padding: 24px 0 64px; border-top: 1px solid var(--hair);
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--muted); font-size: .9rem; text-align: left; }
-body:not(.home) footer.site { width: min(720px, 100% - 40px); }
-footer.site p { margin: 0; }
-footer.site .fname { color: var(--ink); font-weight: 600; }
-footer.site nav { display: flex; gap: 20px; }
-footer.site a { color: var(--muted); text-decoration: none; }
-footer.site a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+/* site footer: identical on every page, centred name only */
+footer.site { width: min(720px, 100% - 40px); max-width: none; margin: 112px auto 0; padding: 28px 0 64px;
+  border-top: 1px solid var(--hair); text-align: center; font-size: .9rem; font-weight: 600; color: var(--ink); display: block; }
 
 /* ===== header: light, plain, aligned with the content ===== */
 header.site { position: static; display: block; margin: 0; padding: 28px 20px 0; }
