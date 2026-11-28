@@ -345,6 +345,9 @@ footer { border: 0; text-align: center; }
 .dots { display: flex; gap: 7px; }
 .dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; background: var(--hair); cursor: pointer; transition: width .3s, background .3s; }
 .dot[aria-current] { width: 24px; background: var(--c); }
+.nextmtg { margin: 56px 0 0; padding-top: 20px; border-top: 1px solid var(--hair); font-size: 1.05rem; }
+.nextmtg span { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.nextmtg a { color: var(--ink); font-weight: 600; }
 .home footer { max-width: 720px; margin: 96px auto 48px; padding: 0 20px; text-align: left; }
 @media (prefers-reduced-motion: reduce) { .slide:not([hidden]) { animation: none; } .dot { transition: none; } }
 
@@ -580,8 +583,15 @@ li.hit { background: color-mix(in srgb, #cde664 45%, transparent); border-radius
 .areas { gap: 8px; margin-top: 0; }
 .plist { gap: 8px; }
 
-/* no footer: keep space at the bottom of every page */
-body > main { padding-bottom: 72px; }
+/* site footer: same width as the header, well clear of the content and the bottom edge */
+footer.site { width: min(680px, 100% - 40px); max-width: none; margin: 112px auto 0; padding: 24px 0 64px; border-top: 1px solid var(--hair);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; color: var(--muted); font-size: .9rem; text-align: left; }
+body:not(.home) footer.site { width: min(720px, 100% - 40px); }
+footer.site p { margin: 0; }
+footer.site .fname { color: var(--ink); font-weight: 600; }
+footer.site nav { display: flex; gap: 20px; }
+footer.site a { color: var(--muted); text-decoration: none; }
+footer.site a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ===== header: light, plain, aligned with the content ===== */
 header.site { position: static; display: block; margin: 0; padding: 28px 20px 0; }
