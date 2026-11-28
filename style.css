@@ -329,7 +329,7 @@ footer { border: 0; text-align: center; }
 }
 
 /* ===== homepage: simple ===== */
-.simple { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.simple { max-width: 760px; margin: 0 auto; padding: 0 20px; }  /* same 720px column as every other page */
 .simple h1 { font-weight: 600; font-size: clamp(2.6rem, 8vw, 4.2rem); letter-spacing: -.045em; line-height: 1; margin: clamp(56px, 10vw, 96px) 0 clamp(28px, 5vw, 44px); }
 .simple h1 em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: 0; }
 .slides { min-height: 270px; touch-action: pan-y; }
@@ -620,7 +620,7 @@ footer.site { width: min(720px, 100% - 40px); max-width: none; margin: 112px aut
 /* ===== header: light, plain, aligned with the content ===== */
 header.site { position: static; display: block; margin: 0; padding: 28px 20px 0; }
 .navpill { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap;
-  max-width: 680px; margin: 0 auto; padding: 0; background: none; color: var(--ink); border-radius: 0; overflow: visible; }
+  max-width: 720px; margin: 0 auto; padding: 0; background: none; color: var(--ink); border-radius: 0; overflow: visible; }
 .navpill .brand { font-weight: 600; font-size: 1rem; letter-spacing: -.01em; margin: 0; gap: 8px; color: var(--ink); }
 .navpill .brand .dot { width: 8px; height: 8px; background: var(--green); box-shadow: none; align-self: center; }
 .navpill .navlinks { display: flex; gap: 22px; }
