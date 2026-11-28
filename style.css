@@ -583,6 +583,15 @@ li.hit { background: color-mix(in srgb, #cde664 45%, transparent); border-radius
 .areas { gap: 8px; margin-top: 0; }
 .plist { gap: 8px; }
 
+/* search link: word on desktop, icon on phones */
+.navpill .navlinks .sicon { display: none; }
+@media (max-width: 560px) {
+  .navpill .navlinks .sicon { display: block; }
+  .navpill .navlinks .slabel { display: none; }
+  .navpill .navlinks { justify-content: space-between; align-items: center; gap: 0; }
+  .navpill .navlinks a[aria-label="Search"] { padding: 4px 0 4px 8px; }
+  .navpill .navlinks a.on[aria-label="Search"] { color: var(--ink); text-decoration: none; }
+}
 /* site footer: identical on every page, centred name only */
 footer.site { width: min(720px, 100% - 40px); max-width: none; margin: 112px auto 0; padding: 28px 0 64px;
   border-top: 1px solid var(--hair); text-align: center; font-size: .9rem; font-weight: 600; color: var(--ink); display: block; }
