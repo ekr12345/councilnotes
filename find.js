@@ -3,9 +3,13 @@
 (function () {
   const $ = id => document.getElementById(id);
   const input = $('q'), list = $('results'), chipsBox = $('chips'), status = $('status'), intro = $('intro');
-  const TYPES = { topic: 'Topic', meeting: 'Meeting', decision: 'Decision', vote: 'Split vote', also: 'Also at meeting',
-                  project: 'Project', supplier: 'Supplier', grant: 'Grant' };
-  const GROUPS = [['all', 'All'], ['meetings', 'Meetings'], ['projects', 'Projects'], ['spending', 'Spending']];
+  const ZH = (document.documentElement.lang || '').startsWith('zh');   // Chinese page: Chinese labels and data
+  const TYPES = ZH ? { topic: '主题', meeting: '会议', decision: '决定', vote: '非一致表决', also: '会议其他事项',
+                       project: '项目', supplier: '供应商', grant: '补助金' }
+                   : { topic: 'Topic', meeting: 'Meeting', decision: 'Decision', vote: 'Split vote', also: 'Also at meeting',
+                       project: 'Project', supplier: 'Supplier', grant: 'Grant' };
+  const GROUPS = ZH ? [['all', '全部'], ['meetings', '会议'], ['projects', '项目'], ['spending', '支出']]
+                    : [['all', 'All'], ['meetings', 'Meetings'], ['projects', 'Projects'], ['spending', 'Spending']];
   const GROUP_OF = { topic: 'meetings', meeting: 'meetings', decision: 'meetings', vote: 'meetings', also: 'meetings',
                      project: 'projects', supplier: 'spending', grant: 'spending' };
   const BOOST = { topic: 1.25, meeting: 1.3, decision: 1, vote: 1.15, also: 0.8, project: 1.05, supplier: 0.95, grant: 0.95 };
@@ -39,6 +43,10 @@
       if (!t) continue;
       out.push(t);
       if (t.includes('-')) for (const p of t.split('-')) if (p && !/^\d+$/.test(t.replace(/-/g, ''))) out.push(p);
+    }
+    // Chinese has no spaces: index every character and every pair of characters, so 物业税 matches 物业 + 业税
+    for (const run of fold(s).match(/[\u3400-\u9fff]+/g) || []) {
+      for (let i = 0; i < run.length; i++) { out.push(run[i]); if (i + 1 < run.length) out.push(run.slice(i, i + 2)); }
     }
     return out;
   }
@@ -143,11 +151,23 @@
   // ---------- display ----------
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function mark(text, matched) {
-    return esc(text).replace(/[A-Za-z0-9#][A-Za-z0-9#'’-]*/g, w => {
+    const words_ = t => t.replace(/[A-Za-z0-9#][A-Za-z0-9#'’-]*/g, w => {
       const parts = words(w).map(stem);
       return parts.some(p => matched.has(p)) ? `<mark>${w}</mark>` : w;
     });
+    if (!ZH) return words_(esc(text));
+    // Chinese page: English words as above, plus Chinese characters covered by a matched pair or single character
+    return esc(text).split(/([\u3400-\u9fff]+)/).map((part, k) => {
+      if (k % 2 === 0) return words_(part);
+      let o = '';
+      for (let i = 0; i < part.length; i++) {
+        const hit = matched.has(part.slice(i, i + 2)) || (i > 0 && matched.has(part.slice(i - 1, i + 1))) || matched.has(part[i]);
+        o += hit ? `<mark>${part[i]}</mark>` : part[i];
+      }
+      return o.replace(/<\/mark><mark>/g, '');
+    }).join('');
   }
+
   function snippet(text, matched, len = 190) {
     if (text.length <= len) return mark(text, matched);
     const lower = fold(text); let at = -1;
@@ -176,13 +196,16 @@
     active = -1;
     if (!shown.length) {
       const dym = didYouMean(q);
-      list.innerHTML = `<li class="none">No results for “${esc(q)}”.` +
-        (dym ? ` Did you mean <button type="button" class="dym">${esc(dym)}</button>?` : ' Try fewer or different words.') + '</li>';
-      status.textContent = 'No results';
+      list.innerHTML = ZH
+        ? `<li class="none">没有找到“${esc(q)}”的结果。` + (dym ? `您是不是要找 <button type="button" class="dym">${esc(dym)}</button>？` : '请尝试更少或不同的字词。') + '</li>'
+        : `<li class="none">No results for “${esc(q)}”.` +
+          (dym ? ` Did you mean <button type="button" class="dym">${esc(dym)}</button>?` : ' Try fewer or different words.') + '</li>';
+      status.textContent = ZH ? '没有结果' : 'No results';
       const b = list.querySelector('.dym'); if (b) b.onclick = () => { input.value = b.textContent; render(); input.focus(); };
       return;
     }
-    status.textContent = (last.partial ? 'No result has every word. Closest matches: ' : '') + `${last.hits.length} result${last.hits.length === 1 ? '' : 's'}`;
+    status.textContent = ZH ? (last.partial ? '没有结果包含所有字词。最接近的结果：' : '') + `${last.hits.length} 个结果`
+                            : (last.partial ? 'No result has every word. Closest matches: ' : '') + `${last.hits.length} result${last.hits.length === 1 ? '' : 's'}`;
     list.innerHTML = shown.map((h, k) => {
       const d = h.d;
       return `<li><a class="res t-${d.type}" id="r${k}" href="${d.url}">` +
@@ -216,7 +239,7 @@
     build(data);
     const q0 = new URL(location).searchParams.get('q');
     if (q0) input.value = q0;
-    input.disabled = false; input.placeholder = innerWidth < 560 ? 'Search everything…' : 'Search meetings, votes, projects, suppliers…'; input.focus();
+    input.disabled = false; input.placeholder = ZH ? '搜索会议、表决、项目、供应商…' : (innerWidth < 560 ? 'Search everything…' : 'Search meetings, votes, projects, suppliers…'); input.focus();
     render();
-  }).catch(() => { status.textContent = 'Search couldn’t load. Please refresh the page.'; });
+  }).catch(() => { status.textContent = ZH ? '搜索无法加载，请刷新页面。' : 'Search couldn’t load. Please refresh the page.'; });
 })();
