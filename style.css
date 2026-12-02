@@ -652,3 +652,8 @@ body:not(.home) .navpill { max-width: 720px; }
   .bk, .pcard .pstat { font-size: 12px; }
   .bars .bn { white-space: normal; overflow: visible; line-height: 1.3; }
 }
+
+.langlink { opacity: .85; }
+:lang(zh) body, html:lang(zh-Hans) body { font-family: "Inter", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif; }
+html:lang(zh-Hans) h1, html:lang(zh-Hans) h2, html:lang(zh-Hans) h3 { letter-spacing: 0; font-family: "JetBrains Mono", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+html:lang(zh-Hans) .bt, html:lang(zh-Hans) li, html:lang(zh-Hans) p { line-height: 1.75; }
